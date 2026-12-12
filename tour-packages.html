@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tour Packages | TajIconicTours</title>
+  <meta name="description" content="Browse all private Taj Mahal tours, same-day Delhi and Jaipur sightseeing trips, and multi-day Golden Triangle packages with TajIconicTours." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Tour Packages</span>
+        </nav>
+        <h1>Our India Heritage Tour Packages</h1>
+        <p style="margin:0;color:rgba(255,255,255,0.85);max-width:660px;">
+          Filter curated private day trips, sunrise Taj Mahal experiences, and customizable Golden Triangle itineraries with transparent USD rates.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <!-- Category Filter Tabs -->
+        <div class="filter-tabs" id="pkg-category-tabs" role="tablist" aria-label="Tour Categories">
+          <button type="button" class="filter-tab is-active" data-cat="all">All Tours</button>
+          <button type="button" class="filter-tab" data-cat="taj_mahal">Taj Mahal Tours</button>
+          <button type="button" class="filter-tab" data-cat="same_day">Same Day Tours</button>
+          <button type="button" class="filter-tab" data-cat="golden_triangle">Golden Triangle Tours</button>
+          <button type="button" class="filter-tab" data-cat="sunset_tour">Sunset Tour</button>
+          <button type="button" class="filter-tab" data-cat="sunset_tour_of_taj">Sunset Tour of Taj</button>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="search-controls-bar">
+          <input type="search" id="pkg-search" class="form-control" placeholder="Search tours (e.g., Sunrise, Jaipur, Varanasi, Tiger Safari)..." aria-label="Search tour packages" />
+          <select id="pkg-destination" class="form-control" aria-label="Filter by destination">
+            <option value="all">All Destinations</option>
+            <option value="Agra">Agra</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Jaipur">Jaipur</option>
+            <option value="Varanasi">Varanasi</option>
+            <option value="Udaipur">Udaipur</option>
+            <option value="Amritsar">Amritsar</option>
+            <option value="Jaisalmer">Pushkar / Jaisalmer</option>
+            <option value="Shimla & Manali">Shimla &amp; Manali</option>
+          </select>
+          <select id="pkg-sort" class="form-control" aria-label="Sort tours">
+            <option value="featured">Sort: Featured</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="duration_asc">Duration: Shortest First</option>
+            <option value="duration_desc">Duration: Longest First</option>
+          </select>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:12px;">
+          <p id="pkg-results-count" style="margin:0;font-weight:600;color:var(--navy);"></p>
+          <a href="booking.html?promo=FIRST10" class="promo-code-chip" style="margin:0;">Save 10% First Booking &bull; Code <strong>FIRST10</strong></a>
+        </div>
+
+        <div class="tour-grid-4" id="pkg-results-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/packages.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Blog &amp; Heritage Guides | TajIconicTours</title>
+  <meta name="description" content="Read insider Agra guides, Golden Triangle planning comparisons, and India travel etiquette tips from TajIconicTours." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Our Blog</span>
+        </nav>
+        <h1>India Heritage Travel Journal</h1>
+        <p style="margin:0;color:rgba(255,255,255,0.85);max-width:650px;">
+          Practical sunrise photography tips, Golden Triangle pacing advice, and local insights straight from our Agra tour guides.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="tour-grid-2" id="blog-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:26px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const { escapeHtml, openModal } = window.TajUI;
+      const posts = window.TAJ_BLOG_POSTS || [];
+      const grid = document.getElementById("blog-grid");
+
+      grid.innerHTML = posts
+        .map(
+          (p, i) => `
+          <article class="tour-card">
+            <div class="tour-card-media">
+              <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" />
+              <span class="tour-badge">${escapeHtml(p.category)}</span>
+            </div>
+            <div class="tour-card-body">
+              <div class="tour-meta-top">
+                <span class="tour-cat-tag">${escapeHtml(p.date)}</span>
+                <span class="tour-places">${escapeHtml(p.readTime)}</span>
+              </div>
+              <h2 style="font-size:1.25rem;margin-bottom:10px;">${escapeHtml(p.title)}</h2>
+              <p style="margin:0 0 18px;font-size:0.93rem;">${escapeHtml(p.excerpt)}</p>
+              <button type="button" class="btn btn-primary btn-sm" data-post-idx="${i}" style="margin-top:auto;width:fit-content;">
+                Read Full Guide &rarr;
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      grid.querySelectorAll("[data-post-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = posts[Number(btn.dataset.postIdx)];
+          openModal(
+            p.title,
+            `
+            <div style="border-radius:16px;overflow:hidden;margin-bottom:16px;">
+              <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:100%;max-height:320px;object-fit:cover;" />
+            </div>
+            <div style="margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <span class="tour-cat-tag">${escapeHtml(p.category)}</span>
+              <span style="font-size:0.86rem;color:var(--text-muted);">${escapeHtml(p.date)} &bull; ${escapeHtml(p.readTime)}</span>
+            </div>
+            ${p.content.map((para) => `<p style="margin:0 0 14px;line-height:1.75;">${escapeHtml(para)}</p>`).join("")}
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+              <strong style="color:var(--navy);">Ready to experience this in person?</strong>
+              <a href="tour-packages.html" class="btn btn-cyan btn-sm">Explore Tour Packages</a>
+            </div>
+            `
+          );
+        });
+      });
+    });
+  </script>
+</body>
+</html>

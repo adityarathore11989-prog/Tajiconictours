@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TajIconicTours | Contact Agra's Premier Tour Company</title>
+  <meta name="description" content="Contact TajIconicTours in Agra for custom Golden Triangle itineraries, sunrise Taj Mahal tours, and 24/7 WhatsApp traveler support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Contact</span>
+        </nav>
+        <h1>Plan Your Trip With TajIconicTours</h1>
+        <p style="margin:0;color:rgba(255,255,255,0.85);max-width:650px;">
+          Speak with our Agra travel planners to customize your Taj Mahal sunrise visit, multi-day Rajasthan journey, or private airport transfer.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container layout-2col-sidebar" style="grid-template-columns:1fr 1.35fr;">
+        <!-- Left Contact Info Card -->
+        <div>
+          <div class="contact-info-card">
+            <span class="section-pill" style="margin-bottom:14px;">Contact Center</span>
+            <h2 style="font-size:1.7rem;margin-bottom:8px;">Agra Headquarters</h2>
+            <p style="margin:0 0 12px;color:var(--text-muted);">Minutes from the Taj Mahal East Gate along Fatehabad Road.</p>
+
+            <div class="contact-row">
+              <div class="benefit-icon">&#128205;</div>
+              <div>
+                <strong>Office Address</strong>
+                <div style="font-size:0.93rem;">Fatehabad Road, Tajganj, Agra, Uttar Pradesh 282001, India</div>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="benefit-icon">&#9742;</div>
+              <div>
+                <strong>Call Us / WhatsApp</strong>
+                <div><a href="tel:+919810024710" style="color:var(--royal);font-weight:700;">+91 98100 24710</a></div>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="benefit-icon">&#9993;</div>
+              <div>
+                <strong>Email Us</strong>
+                <div><a href="mailto:hello@tajiconictours.com" style="color:var(--royal);font-weight:700;">hello@tajiconictours.com</a></div>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="benefit-icon">&#128337;</div>
+              <div>
+                <strong>Open Time</strong>
+                <div style="font-size:0.93rem;">Daily (07:00 AM - 09:00 PM IST) &bull; 24/7 Active Tour Support</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Get In Touch Form -->
+        <div class="form-card">
+          <h2 style="font-size:1.85rem;margin-bottom:8px;">Get In Touch</h2>
+          <p style="margin:0 0 20px;color:var(--text-muted);">
+            Share your preferred dates, cities, and group size—we respond within 30 minutes during daytime hours.
+          </p>
+
+          <div id="contact-feedback"></div>
+
+          <form id="contact-inquiry-form">
+            <div class="form-grid-2" style="margin-bottom:16px;">
+              <div class="field-group">
+                <label for="c_name">Your Name <span class="req-star">*</span></label>
+                <input type="text" id="c_name" class="form-control" required placeholder="Full name" />
+              </div>
+              <div class="field-group">
+                <label for="c_email">Your Email <span class="req-star">*</span></label>
+                <input type="email" id="c_email" class="form-control" required placeholder="you@example.com" />
+              </div>
+            </div>
+
+            <div class="form-grid-2" style="margin-bottom:16px;">
+              <div class="field-group">
+                <label for="c_phone">Phone Number</label>
+                <input type="tel" id="c_phone" class="form-control" placeholder="+1 / +44 / +91 ..." />
+              </div>
+              <div class="field-group">
+                <label for="c_interest">Tour Interest</label>
+                <select id="c_interest" class="form-control">
+                  <option value="Custom Golden Triangle">Custom Golden Triangle Circuit</option>
+                  <option value="Taj Mahal Sunrise Day Trip">Taj Mahal Sunrise Day Trip from Delhi</option>
+                  <option value="Agra Local Sightseeing">Agra Local City / Sunset Tour</option>
+                  <option value="Varanasi / Udaipur / Ranthambore Extension">Varanasi / Udaipur / Safari Extension</option>
+                  <option value="General Question">General Question</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom:16px;">
+              <label for="c_subject">Your Subject <span class="req-star">*</span></label>
+              <input type="text" id="c_subject" class="form-control" required placeholder="e.g. 5-Day Golden Triangle for 4 Guests in November" />
+            </div>
+
+            <div class="field-group" style="margin-bottom:20px;">
+              <label for="c_message">Write Your Message <span class="req-star">*</span></label>
+              <textarea id="c_message" rows="5" class="form-control" required placeholder="Tell us your travel dates, preferred hotel category, or questions..."></textarea>
+            </div>
+
+            <button type="submit" id="contact-submit-btn" class="btn btn-primary">Send Message &rarr;</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

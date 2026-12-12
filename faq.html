@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frequently Asked Questions | TajIconicTours</title>
+  <meta name="description" content="Answers on TajIconicTours pricing, Taj Mahal Friday closure, advance online payment, host confirmation, private cars, and cancellation policies." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>FAQs</span>
+        </nav>
+        <h1>Frequently Asked Questions</h1>
+        <p style="margin:0;color:rgba(255,255,255,0.85);max-width:650px;">
+          Everything you need to know before booking your private Taj Mahal or Golden Triangle adventure.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="faq-grid" id="faq-page-grid"></div>
+
+        <div class="form-card" style="margin-top:40px;text-align:center;background:var(--ice);">
+          <h2 style="margin-bottom:10px;">Still Have a Question?</h2>
+          <p style="margin:0 auto 20px;max-width:540px;">Our Agra travel concierge is happy to help plan custom pickups, group quotes, or Friday alternative itineraries.</p>
+          <a href="contact.html" class="btn btn-primary">Contact TajIconicTours &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const { escapeHtml, ICONS } = window.TajUI;
+      const grid = document.getElementById("faq-page-grid");
+      grid.innerHTML = (window.TAJ_FAQS || [])
+        .map(
+          (item, i) => `
+          <div class="faq-card ${i < 4 ? "is-open" : ""}">
+            <button type="button" class="faq-trigger" aria-expanded="${i < 4 ? "true" : "false"}">
+              <span class="faq-q-badge">?</span>
+              <span class="faq-q-text">${escapeHtml(item.q)}</span>
+              <span class="faq-chevron">${ICONS.chevronDown}</span>
+            </button>
+            <div class="faq-panel">${escapeHtml(item.a)}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      grid.querySelectorAll(".faq-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".faq-card");
+          const open = card.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      });
+    });
+  </script>
+</body>
+</html>

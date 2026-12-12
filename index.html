@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Best Tour Company in India | TajIconicTours</title>
+  <meta name="description" content="TajIconicTours offers private Taj Mahal day tours from Delhi, Golden Triangle itineraries, licensed local heritage guides, and luxury India travel packages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="hero-section">
+      <img src="assets/images/hero-taj-reflection.jpg" alt="Taj Mahal reflecting in pool at golden sunset" class="hero-bg" />
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <div class="hero-eyebrow">Discover India's Heritage</div>
+        <h1>Best Tour Company In India For <span class="hero-serif-accent">Heritage &amp; Cultural</span> Packages</h1>
+        <p class="hero-desc">
+          Explore private Taj Mahal sunrise tours, curated Golden Triangle itineraries across Delhi, Agra, and Jaipur, and soulful cultural journeys to Varanasi, Udaipur, Amritsar, and Rajasthan with government-certified local guides.
+        </p>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">25+</span>
+            <span class="hero-stat-label">Heritage Sites</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">200+</span>
+            <span class="hero-stat-label">Happy Travelers</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">5+</span>
+            <span class="hero-stat-label">Years Experience</span>
+          </div>
+        </div>
+        <div class="hero-cta-row">
+          <a href="tour-packages.html" class="btn btn-gold">Explore India Tour Packages</a>
+          <a href="contact.html" class="btn btn-glass">Plan Your Trip</a>
+        </div>
+
+        <form class="hero-quick-finder" id="hero-quick-finder" aria-label="Quick Tour Finder">
+          <div class="hero-finder-field">
+            <label for="qf-destination">Destination</label>
+            <select id="qf-destination" class="form-control">
+              <option value="all">All India Heritage</option>
+              <option value="Agra">Agra (Taj Mahal)</option>
+              <option value="Delhi">New &amp; Old Delhi</option>
+              <option value="Jaipur">Jaipur (Pink City)</option>
+              <option value="Varanasi">Varanasi Ghats</option>
+              <option value="Udaipur">Udaipur Lakes</option>
+              <option value="Amritsar">Amritsar Temple</option>
+            </select>
+          </div>
+          <div class="hero-finder-field">
+            <label for="qf-category">Tour Style</label>
+            <select id="qf-category" class="form-control">
+              <option value="all">All Categories</option>
+              <option value="taj_mahal">Taj Mahal Tours</option>
+              <option value="same_day">Same Day City Tours</option>
+              <option value="golden_triangle">Golden Triangle Circuits</option>
+            </select>
+          </div>
+          <div class="hero-finder-field">
+            <label for="qf-keyword">Experience</label>
+            <input type="text" id="qf-keyword" class="form-control" placeholder="Sunrise, Safari, Food..." />
+          </div>
+          <button type="submit" class="btn btn-primary" style="height:46px;">Find Tours &rarr;</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. Tour Packages Showcase -->
+    <section class="section-pad" id="tours">
+      <div class="container">
+        <div class="section-header is-centered">
+          <span class="section-pill" data-pill-icon>Tour Packages</span>
+          <h2>Explore The Best India Tour Packages</h2>
+          <p>
+            Hand-crafted private day excursions from Delhi and Agra alongside customizable Golden Triangle itineraries with transparent USD pricing, advance online payment, and verified host confirmation.
+          </p>
+        </div>
+
+        <!-- Taj Mahal Tours -->
+        <div class="tour-category-block">
+          <div class="category-bar">
+            <span class="section-pill" data-pill-icon>Taj Mahal Tours</span>
+            <a href="tour-packages.html?category=taj_mahal" class="category-link-more">View More Tours &rarr;</a>
+          </div>
+          <div class="tour-grid-4" id="home-taj-grid"></div>
+        </div>
+
+        <!-- Same Day Tours -->
+        <div class="tour-category-block">
+          <div class="category-bar">
+            <span class="section-pill" data-pill-icon>Same Day Tours</span>
+            <a href="tour-packages.html?category=same_day" class="category-link-more">View More Tours &rarr;</a>
+          </div>
+          <div class="tour-grid-3" id="home-sameday-grid"></div>
+        </div>
+
+        <!-- Golden Triangle Tours Carousel -->
+        <div class="tour-category-block">
+          <div class="category-bar">
+            <span class="section-pill" data-pill-icon>Golden Triangle Tours</span>
+            <a href="tour-packages.html?category=golden_triangle" class="category-link-more">View More Tours &rarr;</a>
+          </div>
+          <div class="carousel-shell" id="gt-carousel">
+            <div class="carousel-viewport">
+              <div class="carousel-track" id="home-gt-track"></div>
+            </div>
+            <div class="carousel-controls">
+              <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous Golden Triangle tours">&#10094;</button>
+              <div class="carousel-dots" data-carousel-dots></div>
+              <button type="button" class="carousel-btn" data-carousel-next aria-label="Next Golden Triangle tours">&#10095;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Popular Destinations Carousel -->
+    <section class="destination-section">
+      <div class="container">
+        <div class="section-header is-centered">
+          <span class="section-pill" data-pill-icon>Destinations</span>
+          <h2>Popular Heritage Destinations</h2>
+          <p>Click any destination city to filter curated day tours and multi-city circuits tailored around your travel dates.</p>
+        </div>
+
+        <div class="carousel-shell" id="dest-carousel">
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="home-dest-track"></div>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous destinations">&#10094;</button>
+            <div class="carousel-dots" data-carousel-dots></div>
+            <button type="button" class="carousel-btn" data-carousel-next aria-label="Next destinations">&#10095;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Overlapping Stats Counter Strip -->
+    <section class="counter-band-wrap" aria-label="Company Highlights">
+      <div class="container">
+        <div class="counter-band" id="stats-counter-band">
+          <div class="counter-item">
+            <div class="counter-icon" data-icon="compass"></div>
+            <div>
+              <div class="counter-num" data-counter-target="2000" data-counter-suffix="k+" data-counter-display="2k+">2k+</div>
+              <div class="counter-label">Tours Completed</div>
+            </div>
+          </div>
+          <div class="counter-item">
+            <div class="counter-icon" data-icon="pin"></div>
+            <div>
+              <div class="counter-num" data-counter-target="25" data-counter-suffix="+">25+</div>
+              <div class="counter-label">Heritage Sites</div>
+            </div>
+          </div>
+          <div class="counter-item">
+            <div class="counter-icon" data-icon="users"></div>
+            <div>
+              <div class="counter-num" data-counter-target="200" data-counter-suffix="+">200+</div>
+              <div class="counter-label">Happy Clients</div>
+            </div>
+          </div>
+          <div class="counter-item">
+            <div class="counter-icon" data-icon="hotel"></div>
+            <div>
+              <div class="counter-num" data-counter-target="50" data-counter-suffix="+">50+</div>
+              <div class="counter-label">Hotel Partners</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. About Us -->
+    <section class="section-pad section-ivory">
+      <div class="container about-grid">
+        <div class="about-collage">
+          <img src="assets/images/jaipur-palace.jpg" alt="Royal heritage architecture in Jaipur" class="about-circle-lg" loading="lazy" />
+          <img src="assets/images/taj-sunrise.jpg" alt="Taj Mahal glowing at sunrise" class="about-circle-sm" loading="lazy" />
+          <div class="experience-badge">
+            <strong>5+</strong>
+            <span>Years Of Experience</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="section-pill" data-pill-icon>About Us</span>
+          <h2 style="font-size:clamp(1.85rem,3.3vw,2.55rem);margin:14px 0 16px;">
+            Best Tour Company In India For Heritage, Premier &amp; Custom Travel
+          </h2>
+          <p style="margin:0 0 14px;">
+            Headquartered in Agra—steps from the Taj Mahal—<strong>TajIconicTours</strong> crafts seamless private cultural journeys built around your schedule, curiosity, and comfort. Whether you are visiting India for a single sunrise in Agra or an 8-day multi-state itinerary, we match every traveler with vetted highway chauffeurs and licensed heritage storytellers.
+          </p>
+          <p style="margin:0;">
+            No hurried group buses, no hidden commissions, and complete itinerary flexibility—just warm Indian hospitality from airport touchdown to final farewell.
+          </p>
+
+          <div class="mini-feature-row">
+            <div class="mini-feature-card">
+              <div class="mini-feature-icon" data-icon="award"></div>
+              <div>
+                <h4 style="font-size:1.05rem;margin-bottom:4px;">Best Tour Deals</h4>
+                <p style="margin:0;font-size:0.87rem;color:var(--text-muted);">Direct local operator pricing in USD &amp; INR with zero middleman markups.</p>
+              </div>
+            </div>
+            <div class="mini-feature-card">
+              <div class="mini-feature-icon" data-icon="ticket"></div>
+              <div>
+                <h4 style="font-size:1.05rem;margin-bottom:4px;">Easy Booking</h4>
+                <p style="margin:0;font-size:0.87rem;color:var(--text-muted);">Pay online securely in 60 seconds and receive verified host confirmation.</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="about.html" class="btn btn-primary">Discover More &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Features 3-Column Section -->
+    <section class="section-pad" style="background:var(--ice);">
+      <div class="container features-3col">
+        <div>
+          <span class="section-pill" data-pill-icon>Features</span>
+          <h2 style="font-size:clamp(1.8rem,3vw,2.4rem);margin:14px 0 14px;">
+            Let's Check Our Awesome Features
+          </h2>
+          <p style="margin:0 0 24px;">
+            Every detail—from dawn expressway timing to skip-the-line gate entry and spotless air-conditioned vehicles—is orchestrated so you simply soak in India's living history.
+          </p>
+          <a href="contact.html" class="btn btn-primary">Learn More &rarr;</a>
+        </div>
+
+        <div class="feature-center-photo">
+          <img src="assets/images/travelers-taj.jpg" alt="Happy family visiting the Taj Mahal with TajIconicTours" loading="lazy" />
+        </div>
+
+        <div class="feature-stack">
+          <div class="feature-stack-card">
+            <div class="teardrop-icon" data-icon="compass"></div>
+            <div>
+              <h4 style="font-size:1.08rem;margin-bottom:5px;">Heritage Expertise</h4>
+              <p style="margin:0;font-size:0.9rem;">Government-licensed guides well-versed in Mughal architecture, Rajput lore, and hidden photography viewpoints.</p>
+            </div>
+          </div>
+          <div class="feature-stack-card">
+            <div class="teardrop-icon" data-icon="car"></div>
+            <div>
+              <h4 style="font-size:1.08rem;margin-bottom:5px;">Premium Services</h4>
+              <p style="margin:0;font-size:0.9rem;">Modern sanitized sedans, Innova Crysta SUVs, chilled water, and priority hotel or airport meet-and-greet.</p>
+            </div>
+          </div>
+          <div class="feature-stack-card">
+            <div class="teardrop-icon" data-icon="headset"></div>
+            <div>
+              <h4 style="font-size:1.08rem;margin-bottom:5px;">24/7 Tour Support</h4>
+              <p style="margin:0;font-size:0.9rem;">Dedicated Agra operations desk reachable anytime via phone or WhatsApp throughout your journey.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Gallery Carousel -->
+    <section class="section-pad gallery-section">
+      <div class="container">
+        <div class="section-header is-centered">
+          <span class="section-pill" data-pill-icon>Gallery</span>
+          <h2>Our Heritage Tour Gallery</h2>
+          <p>Captured moments across the Taj Mahal, Agra Fort, Jaipur palaces, and sacred Indian riverfronts. Click any frame to enlarge.</p>
+        </div>
+
+        <div class="carousel-shell" id="gallery-carousel">
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="home-gallery-track"></div>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous gallery photos">&#10094;</button>
+            <div class="carousel-dots" data-carousel-dots></div>
+            <button type="button" class="carousel-btn" data-carousel-next aria-label="Next gallery photos">&#10095;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Heritage Scene / Story Section -->
+    <section class="section-pad">
+      <div class="container heritage-split">
+        <div>
+          <span class="section-pill" data-pill-icon>Heritage Scene</span>
+          <h2 style="font-size:clamp(1.85rem,3.2vw,2.5rem);margin:14px 0 14px;">
+            Experience India's Heritage Through Our Tours
+          </h2>
+          <p style="margin:0 0 14px;">
+            Watch dawn break over marble minarets, hear temple bells echo across Varanasi ghats, and watch twilight reflect across Udaipur's Lake Pichola. Our interactive showcase brings each iconic chapter to life before you arrive.
+          </p>
+          <p style="margin:0 0 26px;color:var(--text-muted);font-size:0.95rem;">
+            Every TajIconicTours route is timed around optimal golden-hour lighting and local cultural rhythms.
+          </p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="open-heritage-story-btn">Preview Heritage Story &rarr;</button>
+            <a href="gallery.html" class="btn btn-outline">Open Full Gallery</a>
+          </div>
+        </div>
+
+        <div class="heritage-media-box" id="heritage-story-card" role="button" tabindex="0" aria-label="Open TajIconicTours Heritage Story Preview">
+          <img src="assets/images/udaipur-lake.jpg" alt="Lake Pichola marble palace at twilight in Udaipur" loading="lazy" />
+          <button type="button" class="play-pulse-btn" aria-label="Play Heritage Showcase">
+            <span data-icon="play" style="width:26px;height:26px;display:grid;place-items:center;"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. First Booking 10% Discount CTA Banner -->
+    <section class="cta-banner-wrap section-pad" style="padding-bottom:40px;">
+      <div class="container">
+        <div class="cta-banner">
+          <img src="assets/images/hero-taj-reflection.jpg" alt="Taj Mahal reflection banner" class="cta-banner-bg" loading="lazy" />
+          <div class="cta-banner-overlay"></div>
+          <div class="cta-frosted-card">
+            <div class="promo-code-chip">Promo Code: <strong>FIRST10</strong></div>
+            <h2 style="font-size:clamp(1.75rem,3vw,2.45rem);margin-bottom:10px;">
+              First Booking Get 10% Discount!
+            </h2>
+            <p style="margin:0 auto 22px;max-width:520px;">
+              Reserve any Taj Mahal day trip or private Golden Triangle itinerary online today and save 10% automatically with zero upfront payment required.
+            </p>
+            <a href="booking.html?promo=FIRST10" class="btn btn-cyan">Book Now With 10% Off &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Why Choose Us (01 - 06) -->
+    <section class="section-pad section-ivory">
+      <div class="container choose-grid">
+        <div>
+          <span class="section-pill" data-pill-icon>Why Choose Us</span>
+          <h2 style="font-size:clamp(1.85rem,3.2vw,2.5rem);margin:14px 0 28px;">
+            Why Travelers Worldwide Trust TajIconicTours
+          </h2>
+          <div class="choose-list" id="why-choose-list"></div>
+        </div>
+
+        <div class="choose-visual-col">
+          <svg width="260" height="76" viewBox="0 0 260 76" fill="none" aria-hidden="true">
+            <path d="M12 58 C 68 12, 130 68, 178 24 C 204 4, 232 22, 246 42" stroke="#124fa1" stroke-width="2.2" stroke-dasharray="5 5" stroke-linecap="round"/>
+            <path d="M132 36 c -6-8 -18-6 -18 4 c 0 8 18 18 18 18 s 18-10 18-18 c 0-10 -12-12 -18-4Z" fill="rgba(0,168,232,0.16)" stroke="#00a8e8" stroke-width="1.8"/>
+            <path d="M248 44 l-14-4 5-6 9 10Z" fill="#124fa1"/>
+          </svg>
+          <div class="choose-circles">
+            <img src="assets/images/agra-fort.jpg" alt="Agra Fort red sandstone arches" class="choose-circle-photo" loading="lazy" />
+            <img src="assets/images/varanasi-ghats.jpg" alt="Varanasi evening Ganga Aarti lamps" class="choose-circle-photo is-offset" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Testimonials Carousel -->
+    <section class="testimonial-band">
+      <img src="assets/images/taj-sunrise.jpg" alt="" class="testimonial-bg-img" loading="lazy" />
+      <div class="testimonial-overlay"></div>
+      <div class="testimonial-watermark" aria-hidden="true">TAJICONIC</div>
+      <div class="container" style="position:relative;z-index:2;">
+        <div class="section-header is-centered">
+          <span class="section-pill" data-pill-icon style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);">Testimonials</span>
+          <h2 style="color:#ffffff;">What Our Happy Travelers Say</h2>
+          <p style="color:rgba(255,255,255,0.85);">Verified stories from international travelers who explored the Taj Mahal and Golden Triangle with TajIconicTours.</p>
+        </div>
+
+        <div class="carousel-shell" id="testimonial-carousel">
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="home-testimonial-track"></div>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous testimonials">&#10094;</button>
+            <div class="carousel-dots" data-carousel-dots></div>
+            <button type="button" class="carousel-btn" data-carousel-next aria-label="Next testimonials">&#10095;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. FAQs Accordion -->
+    <section class="section-pad" id="faqs">
+      <div class="container">
+        <div class="section-header is-centered">
+          <span class="section-pill" data-pill-icon>FAQs</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers about private transport, Taj Mahal opening days, customization, and our flexible cancellation guarantee.</p>
+        </div>
+
+        <div class="faq-grid" id="home-faq-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

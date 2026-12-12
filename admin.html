@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Studio | TajIconicTours</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+  <!-- Login View -->
+  <section id="admin-login-screen" class="admin-login-screen">
+    <div class="admin-login-card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+        <span class="brand-emblem" style="width:48px;height:48px;">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none"><path d="M16 4c-2.2 2.4-4 4.8-4 7.2 0 2.2 1.8 4 4 4s4-1.8 4-4C20 8.8 18.2 6.4 16 4Z" fill="#fff"/><path d="M9 17.5h14v7.5H9v-7.5Z" fill="#fff"/><path d="M5.5 25.5h21" stroke="#f2be54" stroke-width="2"/></svg>
+        </span>
+        <div>
+          <div style="font-family:var(--font-heading);font-weight:800;font-size:1.25rem;color:var(--navy);">TAJ ICONIC TOURS</div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">Connected Admin Control Studio</div>
+        </div>
+      </div>
+
+      <h1 style="font-size:1.6rem;margin-bottom:8px;">Sign In to Admin Panel</h1>
+      <p style="margin:0 0 18px;font-size:0.92rem;color:var(--text-muted);">
+        Manage live tour packages, add/remove tour features, upload heritage photos, track bookings, and switch color themes.
+      </p>
+
+      <div id="admin-login-error"></div>
+
+      <form id="admin-login-form">
+        <div class="field-group" style="margin-bottom:14px;">
+          <label for="admin-email">Admin Email</label>
+          <input type="email" id="admin-email" class="form-control" required placeholder="admin@tajiconictours.com" />
+        </div>
+        <div class="field-group" style="margin-bottom:18px;">
+          <label for="admin-password">Password</label>
+          <input type="password" id="admin-password" class="form-control" required placeholder="Enter password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-bottom:10px;">Sign In &rarr;</button>
+        <button type="button" id="fill-demo-creds-btn" class="btn btn-outline btn-sm" style="width:100%;">Use Default Admin Credentials</button>
+      </form>
+
+      <div style="margin-top:16px;padding:12px 14px;background:var(--ice);border-radius:12px;font-size:0.82rem;color:var(--text-muted);">
+        Default Demo Login: <strong>admin@tajiconictours.com</strong> / <code>TajAdmin@2026</code>
+      </div>
+      <div style="margin-top:14px;text-align:center;">
+        <a href="index.html" style="font-size:0.88rem;color:var(--royal);font-weight:600;">&larr; Back to Live Website</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authenticated Admin Workspace -->
+  <div id="admin-shell" class="admin-shell" style="display:none;">
+    <aside class="admin-sidebar">
+      <div style="display:flex;align-items:center;gap:11px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.14);">
+        <span class="brand-emblem">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none"><path d="M16 4c-2.2 2.4-4 4.8-4 7.2 0 2.2 1.8 4 4 4s4-1.8 4-4C20 8.8 18.2 6.4 16 4Z" fill="#fff"/><path d="M9 17.5h14v7.5H9v-7.5Z" fill="#fff"/><path d="M5.5 25.5h21" stroke="#f2be54" stroke-width="2"/></svg>
+        </span>
+        <div>
+          <div style="font-family:var(--font-heading);font-weight:800;font-size:1.05rem;">TAJ ICONIC</div>
+          <div style="font-size:0.75rem;color:#fce5b4;letter-spacing:0.12em;">ADMIN STUDIO</div>
+        </div>
+      </div>
+
+      <nav class="admin-nav-list" id="admin-nav">
+        <button type="button" class="admin-nav-btn is-active" data-tab="dashboard">
+          <span>Dashboard Overview</span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-tab="tours">
+          <span>Tours &amp; Features</span>
+          <span class="admin-count-pill" id="nav-count-tours">0</span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-tab="images">
+          <span>Images &amp; Gallery</span>
+          <span class="admin-count-pill" id="nav-count-gallery">0</span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-tab="bookings">
+          <span>Bookings</span>
+          <span class="admin-count-pill" id="nav-count-bookings">0</span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-tab="inquiries">
+          <span>Trip Inquiries</span>
+          <span class="admin-count-pill" id="nav-count-inquiries">0</span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-tab="reviews">
+          <span>Traveler Reviews</span>
+          <span class="admin-count-pill" id="nav-count-reviews">0</span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-tab="settings">
+          <span>Design &amp; Settings</span>
+        </button>
+      </nav>
+
+      <div style="margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,0.14);display:flex;flex-direction:column;gap:10px;">
+        <a href="index.html" target="_blank" class="btn btn-gold btn-sm" style="width:100%;">Open Live Website &rarr;</a>
+        <button type="button" id="admin-logout-btn" class="btn btn-glass btn-sm" style="width:100%;">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1 id="admin-section-title" style="font-size:1.75rem;">Dashboard Overview</h1>
+          <p id="admin-section-sub" style="margin:2px 0 0;font-size:0.9rem;color:var(--text-muted);">Live operations synced with SQLite &amp; TajIconicTours storefront</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="admin-refresh-btn">Refresh Data</button>
+          <button type="button" class="btn btn-primary btn-sm" id="quick-new-tour-btn">+ Add Tour Package</button>
+        </div>
+      </header>
+
+      <div id="admin-content-area"></div>
+    </main>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal-backdrop" id="admin-modal-backdrop">
+    <div class="modal-box admin-modal-wide" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="admin-modal-close" aria-label="Close">&times;</button>
+      <div id="admin-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

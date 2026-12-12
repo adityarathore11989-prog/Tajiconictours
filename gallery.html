@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heritage Gallery | TajIconicTours</title>
+  <meta name="description" content="Explore photography from Taj Mahal sunrise tours, Jaipur royal forts, Varanasi Ganga Aarti, and Udaipur Lake Pichola with TajIconicTours." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Gallery</span>
+        </nav>
+        <h1>Our Heritage Tour Gallery</h1>
+        <p style="margin:0;color:rgba(255,255,255,0.85);max-width:640px;">
+          Moments captured across the Taj Mahal, Jaipur, Delhi, Varanasi, Amritsar, and Udaipur. Click any photograph to open the lightbox viewer.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="filter-tabs" id="gallery-filter-tabs">
+          <button type="button" class="filter-tab is-active" data-gcat="All">All Photos</button>
+          <button type="button" class="filter-tab" data-gcat="Taj Mahal">Taj Mahal</button>
+          <button type="button" class="filter-tab" data-gcat="Jaipur & Forts">Jaipur &amp; Forts</button>
+          <button type="button" class="filter-tab" data-gcat="Delhi Heritage">Delhi Heritage</button>
+          <button type="button" class="filter-tab" data-gcat="Varanasi & Rajasthan">Varanasi &amp; Rajasthan</button>
+          <button type="button" class="filter-tab" data-gcat="Travelers">Travelers</button>
+        </div>
+
+        <div class="tour-grid-3" id="gallery-page-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      await window.TajDataReady;
+      const { escapeHtml, openLightbox } = window.TajUI;
+      const all = window.TAJ_GALLERY || [];
+      let currentCat = "All";
+      const grid = document.getElementById("gallery-page-grid");
+      const tabs = document.getElementById("gallery-filter-tabs");
+
+      function render() {
+        const items = currentCat === "All" ? all : all.filter((i) => i.category === currentCat);
+        grid.innerHTML = items
+          .map(
+            (item, idx) => `
+            <div class="gallery-card" role="button" tabindex="0" data-idx="${idx}" aria-label="Open ${escapeHtml(item.title)}">
+              <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+              <div class="gallery-caption">
+                <strong>${escapeHtml(item.title)}</strong>
+                <span>${escapeHtml(item.location)}</span>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+        grid.querySelectorAll("[data-idx]").forEach((card) => {
+          const trigger = () => openLightbox(items, Number(card.dataset.idx));
+          card.addEventListener("click", trigger);
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              trigger();
+            }
+          });
+        });
+      }
+
+      tabs?.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-tab");
+        if (!btn) return;
+        currentCat = btn.dataset.gcat;
+        tabs.querySelectorAll(".filter-tab").forEach((t) => t.classList.toggle("is-active", t === btn));
+        render();
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>
